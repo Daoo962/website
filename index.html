@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Glow Naturally — discover a simple skincare routine, skin-loving ingredients, and everyday tips for healthy-looking skin.">
+  <title>Glow Naturally | Skincare & Self-Care</title>
+  <style>
+    :root {
+      --cream: #fbf8f3;
+      --sage: #dce7dc;
+      --green: #344d3d;
+      --deep: #24382c;
+      --pink: #efd9d1;
+      --muted: #6f786f;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--deep); background: var(--cream); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(251,248,243,.94); backdrop-filter: blur(10px); border-bottom: 1px solid #e9e5dc; }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font-family: Georgia, serif; font-size: 1.55rem; font-weight: bold; letter-spacing: -.5px; }
+    .logo span { color: #829783; }
+    .nav-links { display: flex; gap: 28px; list-style: none; font-size: .92rem; color: #526052; }
+    .nav-links a:hover { color: #9a6e60; }
+    .menu-btn { display: none; border: 0; background: transparent; font-size: 1.5rem; cursor: pointer; color: var(--green); }
+    .hero { padding: 78px 0 86px; background: linear-gradient(110deg, #f5eee6 0%, #e6eee5 100%); overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 52px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 2.5px; font-size: .75rem; color: #8b7466; font-weight: bold; }
+    h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; line-height: 1.12; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5rem); margin: 18px 0; max-width: 650px; }
+    h1 em { color: #758b77; font-style: italic; }
+    .hero p { max-width: 520px; color: #657066; font-size: 1.05rem; margin-bottom: 28px; }
+    .btn { display: inline-block; padding: 14px 25px; border-radius: 30px; background: var(--green); color: white; font-weight: bold; font-size: .9rem; transition: .2s; border: 1px solid var(--green); }
+    .btn:hover { background: transparent; color: var(--green); transform: translateY(-2px); }
+    .hero-art { min-height: 420px; border-radius: 48% 48% 18px 18px; background: linear-gradient(145deg, #cbd9ca, #f0dcd2); position: relative; display: grid; place-items: center; overflow: hidden; }
+    .hero-art:before { content: ""; width: 280px; height: 280px; border-radius: 50%; background: rgba(255,255,255,.42); position: absolute; top: 38px; right: 20px; }
+    .bottle { position: relative; width: 150px; height: 250px; background: linear-gradient(90deg,#f8f3e9,#fffdf8,#e8e0d2); border-radius: 25px 25px 34px 34px; box-shadow: 22px 25px 45px #53624b35; display: flex; align-items: center; justify-content: center; transform: rotate(-7deg); }
+    .bottle:before { content: ""; position: absolute; top: -35px; width: 64px; height: 42px; background: #526b57; border-radius: 8px 8px 3px 3px; }
+    .bottle:after { content: "GLOW\\A NATURALLY\\A botanical serum"; white-space: pre; text-align: center; font-family: Georgia,serif; color: #526b57; line-height: 1.7; font-size: 14px; letter-spacing: 1px; }
+    .leaf { position: absolute; width: 95px; height: 42px; background: #7f9b7d; border-radius: 100% 0 100% 0; opacity: .8; }
+    .leaf.one { bottom: 75px; left: 30px; transform: rotate(30deg); }
+    .leaf.two { top: 95px; right: 18px; transform: rotate(145deg); background: #9eb39a; }
+    section { padding: 82px 0; }
+    .section-head { text-align: center; max-width: 650px; margin: 0 auto 42px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 12px 0; }
+    .section-head p { color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .card { background: white; border: 1px solid #eee9e1; border-radius: 18px; padding: 28px; box-shadow: 0 12px 35px #354b3510; }
+    .card-icon { width: 54px; height: 54px; display: grid; place-items: center; background: var(--sage); border-radius: 50%; font-size: 1.45rem; margin-bottom: 20px; }
+    .card h3 { font-size: 1.45rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: .94rem; }
+    .routine { background: #edf1e9; }
+    .routine-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 60px; align-items: center; }
+    .routine-copy h2 { font-size: clamp(2.1rem,4vw,3.2rem); margin: 14px 0 18px; }
+    .routine-copy p { color: var(--muted); margin-bottom: 20px; }
+    .steps { display: grid; gap: 14px; }
+    .step { display: flex; gap: 18px; background: white; border-radius: 14px; padding: 18px 20px; align-items: flex-start; }
+    .number { flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--pink); display: grid; place-items: center; font-weight: bold; color: #76584e; }
+    .step h3 { font-size: 1.18rem; margin: 1px 0 5px; }
+    .step p { color: var(--muted); font-size: .9rem; }
+    .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; align-items: center; }
+    .tips-art { min-height: 330px; border-radius: 20px; background: radial-gradient(circle at 35% 30%, #fff8ed 0 14%, transparent 15%), linear-gradient(135deg,#e8d5c9,#d5e1d3); display: grid; place-items: center; font-size: 6rem; }
+    .tips-copy h2 { font-size: clamp(2rem,4vw,3rem); margin: 12px 0 18px; }
+    .tips-copy ul { list-style: none; display: grid; gap: 13px; color: #657066; }
+    .tips-copy li:before { content: "✓"; color: #789178; font-weight: bold; margin-right: 10px; }
+    .newsletter { background: var(--green); color: white; text-align: center; padding: 68px 20px; }
+    .newsletter h2 { font-size: clamp(2rem,4vw,3rem); margin-bottom: 12px; }
+    .newsletter p { color: #d7e0d6; margin-bottom: 24px; }
+    .signup { display: flex; max-width: 470px; margin: auto; gap: 8px; }
+    .signup input { min-width: 0; flex: 1; border: 0; border-radius: 30px; padding: 14px 18px; font-size: .95rem; outline: none; }
+    .signup button { border: 1px solid white; background: #f4e6dc; color: var(--deep); border-radius: 30px; padding: 0 22px; font-weight: bold; cursor: pointer; }
+    footer { padding: 28px 0; color: #7b847a; font-size: .85rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; background: var(--cream); padding: 20px 5%; flex-direction: column; gap: 16px; border-bottom: 1px solid #e9e5dc; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 55px 0; }
+      .hero-grid, .routine-grid, .tips-grid { grid-template-columns: 1fr; gap: 34px; }
+      .hero-art { min-height: 330px; }
+      .cards { grid-template-columns: 1fr; }
+      section { padding: 62px 0; }
+      .routine-grid { gap: 28px; }
+      .tips-art { min-height: 240px; }
+    }
+    @media (max-width: 420px) {
+      .signup { flex-direction: column; }
+      .signup button { padding: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Main navigation">
+        <a class="logo" href="#home">glow<span>.</span>naturally</a>
+        <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about" onclick="closeMenu()">About</a></li>
+          <li><a href="#benefits" onclick="closeMenu()">Skin Benefits</a></li>
+          <li><a href="#routine" onclick="closeMenu()">Daily Routine</a></li>
+          <li><a href="#tips" onclick="closeMenu()">Skincare Tips</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Simple care. Natural confidence.</div>
+          <h1>Your skin, your <em>natural glow.</em></h1>
+          <p>Discover a gentler approach to skincare. Build healthy habits, choose ingredients thoughtfully, and give your skin the daily care it deserves.</p>
+          <a class="btn" href="#routine">Explore Your Routine</a>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a skincare serum bottle">
+          <span class="leaf one"></span><span class="leaf two"></span><div class="bottle"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">A little care goes a long way</div>
+          <h2>Skincare that feels like self-care</h2>
+          <p>Great skincare doesn't need to be complicated. Start with the basics, stay consistent, and pay attention to what makes your own skin feel comfortable.</p>
+        </div>
+        <div class="cards" id="benefits">
+          <article class="card"><div class="card-icon">💧</div><h3>Hydration</h3><p>A suitable moisturizer helps support the skin barrier and keep skin feeling soft and comfortable.</p></article>
+          <article class="card"><div class="card-icon">🌿</div><h3>Gentle Care</h3><p>Choose mild cleansers and introduce new products gradually to help avoid unnecessary irritation.</p></article>
+          <article class="card"><div class="card-icon">☀️</div><h3>Daily Protection</h3><p>Broad-spectrum SPF 30 or higher helps protect exposed skin from harmful UV rays during the day.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="routine" id="routine">
+      <div class="container routine-grid">
+        <div class="routine-copy">
+          <div class="eyebrow">Your everyday essentials</div>
+          <h2>A simple routine for every morning</h2>
+          <p>Keep your routine easy to follow. The right products depend on your skin type, sensitivities, and personal needs.</p>
+          <a class="btn" href="#tips">Read Our Tips</a>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="number">1</div><div><h3>Cleanse</h3><p>Wash with a gentle cleanser to remove sweat, excess oil, and everyday buildup.</p></div></div>
+          <div class="step"><div class="number">2</div><div><h3>Moisturize</h3><p>Apply a moisturizer that suits your skin type to help maintain hydration.</p></div></div>
+          <div class="step"><div class="number">3</div><div><h3>Apply Sunscreen</h3><p>Finish with broad-spectrum SPF 30+. Reapply as directed, especially outdoors.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tips">
+      <div class="container tips-grid">
+        <div class="tips-art" aria-hidden="true">🌸</div>
+        <div class="tips-copy">
+          <div class="eyebrow">Healthy habits, happy skin</div>
+          <h2>Small steps make a difference</h2>
+          <ul>
+            <li>Patch test new products before applying them widely.</li>
+            <li>Avoid using too many strong active ingredients at once.</li>
+            <li>Clean makeup brushes and change pillowcases regularly.</li>
+            <li>Stay hydrated and aim for a consistent sleep routine.</li>
+            <li>Be patient: skincare results often take time.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container">
+        <div class="eyebrow" style="color:#d8c2b6">A fresh dose of self-care</div>
+        <h2>Make room for your glow.</h2>
+        <p>Get simple skincare inspiration and gentle routine reminders.</p>
+        <form class="signup" onsubmit="subscribe(event)">
+          <input type="email" id="email" placeholder="Enter your email address" aria-label="Email address" required>
+          <button type="submit">Join Us</button>
+        </form>
+        <p id="message" role="status" style="margin:14px 0 0;font-size:.85rem"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <a class="logo" href="#home">glow<span>.</span>naturally</a>
+      <p>© 2026 Glow Naturally. Made with care.</p>
+      <p>Skincare information is general and not a substitute for professional advice.</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('navLinks');
+      const button = document.querySelector('.menu-btn');
+      const isOpen = menu.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(isOpen));
+    }
+    function closeMenu() {
+      document.getElementById('navLinks').classList.remove('open');
+      document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false');
+    }
+    function subscribe(event) {
+      event.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      document.getElementById('message').textContent =
+        'Thanks! This demo form is ready to connect to your email service.';
+      document.getElementById('email').value = '';
+    }
+  </script>
+</body>
+</html>
